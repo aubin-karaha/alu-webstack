@@ -3,10 +3,9 @@
 
 function doing ()
 {
-    result=$(dig "$1.$2" +noall +answer | awk -v subdomain="$1" '{
+    dig "$1.$2" +noall +answer | awk -v subdomain="$1" '{
         print "The subdomain " subdomain " is a " $4 " record and points to " $5
-    }')
-    echo "$result"
+    }'
 }
 
 if [ -n "$2" ]; then
